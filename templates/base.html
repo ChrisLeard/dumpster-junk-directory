@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} | {{ site_name }}</title>
+  <meta name="description" content="{{ description }}">
+  <link rel="canonical" href="{{ canonical }}">
+  <link rel="stylesheet" href="{{ css_href }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="site-id" href="{{ home_href }}">
+        <span class="site-name">{{ site_name }}</span>
+        <span class="site-tagline">{{ site_tagline }}</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        {{ nav }}
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    {{ content }}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>Independent guides. Not a hauler, and not a quote-form marketplace.</p>
+      <ul class="footer-links">
+        <li><a href="{{ home_href }}">Home</a></li>
+        <li><a href="{{ rel_prefix }}about/">About</a></li>
+        <li><a href="{{ rel_prefix }}disclosure/">Affiliate disclosure</a></li>
+        <li><a href="{{ rel_prefix }}privacy/">Privacy</a></li>
+      </ul>
+      <p class="footer-copy">&copy; {{ year }} {{ site_name }}</p>
+    </div>
+  </footer>
+</body>
+</html>

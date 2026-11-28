@@ -1,0 +1,193 @@
+/* Small, readable stylesheet for a static guide site. */
+:root {
+  --bg: #f7f4ef;
+  --ink: #1c1a16;
+  --muted: #514b43;
+  --line: #d7d0c6;
+  --card: #fffdf8;
+  --accent: #1f4d3a;
+  --accent-2: #0f2f23;
+  --link: #164e3b;
+  --visited: #3a3a6a;
+  --max: 44rem;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Source Serif 4", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  line-height: 1.55;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.75rem;
+  top: -3rem;
+  background: var(--ink);
+  color: #fff;
+  padding: 0.4rem 0.7rem;
+  z-index: 10;
+}
+
+.skip-link:focus { top: 0.75rem; }
+
+.wrap {
+  width: min(100% - 2rem, 58rem);
+  margin-inline: auto;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--card);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 1.1rem 0 1rem;
+}
+
+.site-id {
+  text-decoration: none;
+  color: inherit;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.site-name {
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  font-size: 1.15rem;
+}
+
+.site-tagline {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.1rem;
+}
+
+.nav-list a {
+  color: var(--ink);
+  text-decoration: none;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.95rem;
+}
+
+.nav-list a:hover { text-decoration: underline; }
+
+.nav-list a[aria-current="page"] {
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+main { padding: 1.75rem 0 3rem; }
+
+h1, h2, h3 {
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+}
+
+h1 { font-size: clamp(1.7rem, 3vw, 2.15rem); margin: 0 0 0.85rem; }
+
+h2 { font-size: 1.3rem; margin: 2rem 0 0.7rem; }
+
+h3 { font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+
+p, li { max-width: var(--max); }
+
+p { margin: 0 0 1rem; }
+
+a { color: var(--link); }
+
+a:visited { color: var(--visited); }
+
+.lede {
+  font-size: 1.12rem;
+  color: var(--muted);
+  max-width: 40rem;
+}
+
+.note, .sources {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 0.9rem 1rem;
+  margin: 1.2rem 0;
+}
+
+.note > :last-child,
+.sources > :last-child { margin-bottom: 0; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  margin: 0 0 1.2rem;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.92rem;
+}
+
+th, td {
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+  padding: 0.55rem 0.65rem;
+}
+
+th { font-weight: 650; background: #efe8dc; }
+
+.table-wrap { overflow-x: auto; margin: 0 0 1.2rem; }
+
+.table-caption, figcaption, .table-note {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0 0 1.1rem;
+}
+
+ul, ol { margin: 0 0 1.1rem; padding-left: 1.2rem; }
+
+li { margin: 0 0 0.35rem; }
+
+.page-list { padding-left: 1.2rem; }
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 1.3rem 0 2rem;
+  color: var(--muted);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 0.92rem;
+}
+
+.footer-inner p { max-width: none; }
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin: 0 0 0.7rem;
+  padding: 0;
+}
+
+.footer-copy { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; }
+}
