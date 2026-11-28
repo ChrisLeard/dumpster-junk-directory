@@ -61,46 +61,25 @@ Do not force-push, and do not change git history. Hosting is not set up yet, so 
 
 ## 4. Deploy to GitHub Pages
 
-Intended repo: `https://github.com/ChrisLeard/dumpster-junk-directory`  
-Live URL, once Pages is on: `https://chrisleard.github.io/dumpster-junk-directory/`
+Repo: https://github.com/ChrisLeard/dumpster-junk-directory  
+Live URL: https://chrisleard.github.io/dumpster-junk-directory/
 
-Method: branch `main` holds the full source (including `public/`). The built site is published by pushing the contents of `public/` to the `gh-pages` branch, at the branch root. GitHub Pages should be set to deploy from branch `gh-pages`, folder `/ (root)`. No custom domain. No paid Pages features.
+This is already set up. `main` holds the source (including `public/`). GitHub Pages serves the `gh-pages` branch, folder `/ (root)`, which is the contents of `public/`. No custom domain.
 
-The GitHub connector available to this bot can read Chris's account but cannot create a repository, push git objects, or flip the Pages setting. The first publish therefore needs one of these from Chris:
-
-1. Create a new **public** repository named `dumpster-junk-directory` (empty is fine; do not initialize it with a README, license, or .gitignore if you want the first push from this folder to be clean). Do not change any other repository.
-2. Make it possible to push from this machine (for example, `gh auth login` on the box, or a push from a computer that already has GitHub access), then tell the bot it is ready so a nightly run can finish the push.
-3. After `gh-pages` exists, open the repo on GitHub, go to **Settings → Pages**, set **Source** to **Deploy from a branch**, choose branch **gh-pages** and folder **/ (root)**, and Save. That is the only Pages setting that needs to be flipped. The connector has no Pages tool.
-
-### First push (once the empty repo exists and git can push)
+### Nightly deploy (after a page is added)
 
 From this `site/` directory:
 
 ```bash
 python3 generate.py
-git add -A
-git status
-git commit -m "Describe the change."   # skip if there is nothing to commit
-git remote add origin https://github.com/ChrisLeard/dumpster-junk-directory.git
-# If origin already exists, skip the line above.
-git branch -M main
-git push -u origin main
-./scripts/publish-gh-pages.sh
-```
-
-Then flip the Pages setting described above, if it is not already on. Wait a minute or two and check that the live URL returns HTTP 200.
-
-### Nightly, after a page is added and the site is regenerated
-
-```bash
-python3 generate.py
 git add content templates assets generate.py config.py public README-nightly.md
+git status
 git commit -m "Add [page title] and regenerate public site."
 git push origin main
 ./scripts/publish-gh-pages.sh
 ```
 
-`publish-gh-pages.sh` rebuilds `public/` and force-updates only the `gh-pages` branch. It does not force-push `main`.
+`publish-gh-pages.sh` runs `generate.py` again and force-updates only the `gh-pages` branch from `public/`. It does not force-push `main`.
 
 Confirm after deploy:
 
@@ -109,4 +88,7 @@ curl -sS -o /dev/null -w "%{http_code}\n" -L https://chrisleard.github.io/dumpst
 curl -sS -o /dev/null -w "%{http_code}\n" -L https://chrisleard.github.io/dumpster-junk-directory/guides/dumpster-sizes/
 curl -sS -o /dev/null -w "%{http_code}\n" -L https://chrisleard.github.io/dumpster-junk-directory/sitemap.xml
 curl -sS -o /dev/null -w "%{http_code}\n" -L https://chrisleard.github.io/dumpster-junk-directory/robots.txt
+curl -sS -o /dev/null -w "%{http_code}\n" -L https://chrisleard.github.io/dumpster-junk-directory/css/site.css
 ```
+
+If git cannot push, run `gh auth status` and `gh auth setup-git` on the box, then retry the push and the publish script.
