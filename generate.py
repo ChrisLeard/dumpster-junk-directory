@@ -177,6 +177,7 @@ def main() -> None:
 
     write_robots()
     write_sitemap(pages)
+    (PUBLIC / ".nojekyll").write_text("", encoding="utf-8")
     print(f"wrote public/robots.txt and public/sitemap.xml using BASE_URL={BASE_URL}")
     print(f"built {len(pages)} pages")
 

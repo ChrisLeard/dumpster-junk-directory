@@ -1,23 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://example.com/about/</loc>
+    <loc>https://chrisleard.github.io/dumpster-junk-directory/about/</loc>
     <lastmod>2026-11-27</lastmod>
   </url>
   <url>
-    <loc>https://example.com/disclosure/</loc>
+    <loc>https://chrisleard.github.io/dumpster-junk-directory/disclosure/</loc>
     <lastmod>2026-11-27</lastmod>
   </url>
   <url>
-    <loc>https://example.com/guides/dumpster-sizes/</loc>
+    <loc>https://chrisleard.github.io/dumpster-junk-directory/guides/dumpster-sizes/</loc>
     <lastmod>2026-11-27</lastmod>
   </url>
   <url>
-    <loc>https://example.com/</loc>
+    <loc>https://chrisleard.github.io/dumpster-junk-directory/</loc>
     <lastmod>2026-11-27</lastmod>
   </url>
   <url>
-    <loc>https://example.com/privacy/</loc>
+    <loc>https://chrisleard.github.io/dumpster-junk-directory/privacy/</loc>
     <lastmod>2026-11-27</lastmod>
   </url>
 </urlset>
